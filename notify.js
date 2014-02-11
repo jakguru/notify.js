@@ -29,7 +29,8 @@
             notifyClick: null,
             notifyError: null,
             permissionGranted: null,
-            permissionDenied: null
+            permissionDenied: null,
+            permission: Notification.permission
         };
 
         this.permission = null;
@@ -81,6 +82,10 @@
                 this.onPermissionDeniedCallback = this.options.permissionDenied;
             }
         }
+    }
+
+    Notify.prototype.permissionStatus = function () {
+        return this.options.permission;
     }
 
     Notify.prototype.needsPermission = function () {
